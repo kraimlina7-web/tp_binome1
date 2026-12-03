@@ -1,12 +1,13 @@
 def main():
     while True:
-        print("\n===== SUIVI DES DEPENSES =====")
-        print("1. Ajouter une depense")
-        print("2. Afficher les depenses")
-        print("3. Afficher le total")
-        print("4. Quitter")
-        print("5. Show average")
-        choice = input("Votre choix : ")
+        print("\n===== PERSONAL BUDGET MANAGER =====")
+        print("1. Add an expense")
+        print("2. View expenses")
+        print("3. Show total")
+        print("4. Exit")
+        print("5. Delete an expense")
+        print("6. Show average")
+        choice = input("Choose an option: ")
         if choice == "1":
             add_expense()
         elif choice == "2":
@@ -14,22 +15,15 @@ def main():
         elif choice == "3":
             show_total()
         elif choice == "4":
-            print("Au revoir !")
+            print("Goodbye!")
+            break
         elif choice == "5":
+            delete_expense()
+        elif choice == "6":
             show_average()
-        break
-    else:
-        print("Choix invalide.")
-        if __name__ == "__main__":
-            main()
+        else:
+            print("Invalid option.")
 
 
-def show_average():
-    if not expenses:
-        print("No expenses recorded.")
-        return
-
-    total = sum(item["amount"] for item in expenses)
-    average = total / len(expenses)
-
-    print(f"Average expense: {average:.2f}")
+if __name__ == "__main__":
+    main()
